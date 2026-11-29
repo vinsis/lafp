@@ -6,6 +6,7 @@ tags: #category
 
 # Blog
 
+- [Nearest orthogonal matrix and Muon optimizer](/blog/nearest_orthogonal_matrix_muon)
 - [Butterfly and Monarch matrices](/blog/butterfly_and_monarch_matrices)
 - [Gram-Schmidt vs modified Gram-Schmidt](/blog/modified_gram_schmidt)
 - [Paper: A Flag Decomposition for Hierarchical Datasets](/blog/flag_decomposition)

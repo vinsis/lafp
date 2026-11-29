@@ -10,4 +10,5 @@ tags: #category
 - [Index arithmetic in matrices](/tools/matrix_index_arithmetic)
 - [Broadcasting and einsum visualizer](/tools/broadcasting_einsum)
 - [Matrix operations on an image](/tools/image_matrix)
+- [Decorrelation stretch (DStretch) of an image](/tools/dstretch)
 - [3D transformations with a 4 x 4 matrix](/tools/3d_model)

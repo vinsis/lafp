@@ -1,5 +1,6 @@
 ---
 title: Butterfly and Monarch matrices
+description: A quick view of the structure of FFT, butterfly and monarch matrices, and the projection property of monarch matrices.
 date: 2026-11-24
 tags: #structured-matrix, #fft, #ml
 ---
