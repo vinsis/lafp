@@ -16,15 +16,17 @@ type Field = { label: string; bits: number; color: string };
  * - `presets`: one dict per Array, from a button label to a bit string, e.g. `{'Max': '0 11110 1111111111'}`.
  *   Spaces are ignored. Clicking a button writes the string into the Array. Every label of every dict shows, in the
  *   order first seen; a label the picked Array's dict lacks shows disabled. A button is lit while the bits match it.
+ *   A preset can also be a list `[bits, regex]`: the button writes `bits`, and is lit while the bits, with no spaces,
+ *   fully match `regex`, e.g. `['0 11111 1000000000', '[01]11111(?!0{10}$)[01]{10}']` for every NaN of FP16.
  */
-export function FloatBits(props: { args: UiArg[]; fields?: Field[][]; presets?: Record<string, string>[] }) {
+export function FloatBits(props: { args: UiArg[]; fields?: Field[][]; presets?: Record<string, string | [string, string]>[] }) {
   const { items, picked } = caseArgs(props.args);
   const setNode = useSetNode();
   const fields = props.fields;
   if (fields?.length !== items.length) {
     throw new Error(`needs \`fields\`, one list of fields per Array: got ${fields?.length ?? 0} lists for ${items.length} Arrays`);
   }
-  const presets: Record<string, string>[] = props.presets ?? items.map(() => ({}));
+  const presets: Record<string, string | [string, string]>[] = props.presets ?? items.map(() => ({}));
   if (presets.length !== items.length) throw new Error(`got ${presets.length} preset dicts for ${items.length} Arrays`);
   const arrays = items.map((item) => expectNode<ArrayNode>(item, ['Array'])[0]);
   const labels = [...new Set(presets.flatMap((p) => Object.keys(p)))];
@@ -48,12 +50,18 @@ export function FloatBits(props: { args: UiArg[]; fields?: Field[][]; presets?: 
     });
   };
   const pattern = (label: string) => {
-    const bits = presets[picked()][label]?.replace(/ /g, '');
-    if (bits === undefined) return undefined;
+    const preset = presets[picked()][label];
+    if (preset === undefined) return undefined;
+    const bits = (typeof preset === 'string' ? preset : preset[0]).replace(/ /g, '');
     if (!/^[01]*$/.test(bits) || bits.length !== bitNodes().length) {
       throw new Error(`preset "${label}" of Array ${picked()} must be ${bitNodes().length} 0s and 1s, got "${bits}"`);
     }
     return bits;
+  };
+  const lit = (label: string) => {
+    const preset = presets[picked()][label];
+    if (Array.isArray(preset)) return new RegExp(`^(?:${preset[1]})$`).test(values().join(''));
+    return pattern(label) === values().join('');
   };
 
   const flip = (k: number) => setNode(bitNodes()[k], { value: scalar(values()[k] ? 0 : 1) });
@@ -93,7 +101,7 @@ export function FloatBits(props: { args: UiArg[]; fields?: Field[][]; presets?: 
             {(label) => (
               <button
                 type="button"
-                classList={{ lit: pattern(label) === values().join('') }}
+                classList={{ lit: pattern(label) !== undefined && lit(label) }}
                 disabled={pattern(label) === undefined}
                 title={pattern(label) === undefined ? 'Not in this format' : undefined}
                 onClick={() => write(pattern(label)!)}

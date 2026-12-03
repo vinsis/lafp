@@ -179,6 +179,13 @@ float_view('pick_special', [
 ], [ZERO_CAPTION] * 2 + [SPECIAL_CAPTION] * 3, sections=[ZERO_MD] * 2 + [INF_MD] * 2 + [NAN_MD])
 ```
 
+<details>
+<summary>NaN in E4M3</summary>
+
+`NaN` for E4M3 is an exception: its pattern is that ALL exponent and mantissa bits need to be $1$.
+
+</details>
+
 ---
 
 ## Min and max values

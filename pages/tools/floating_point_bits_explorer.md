@@ -106,9 +106,11 @@ def presets(name):
     if all_ones == 'inf and NaN':
         p['+∞'] = f'0 {"1" * n_e} {"0" * n_m}'
         p['−∞'] = f'1 {"1" * n_e} {"0" * n_m}'
-        p['NaN'] = f'0 {"1" * n_e} 1{"0" * (n_m - 1)}'
+        # Lit for any sign, an all-1s exponent and a mantissa that isn't all 0s
+        p['NaN'] = [f'0 {"1" * n_e} 1{"0" * (n_m - 1)}', '[01]' + '1' * n_e + '(?!' + '0' * n_m + '$)[01]+']
     if all_ones == 'NaN':
-        p['NaN'] = f'0 {"1" * n_e} {"1" * n_m}'
+        # Lit for any sign, with the exponent and mantissa all 1s
+        p['NaN'] = [f'0 {"1" * n_e} {"1" * n_m}', '[01]' + '1' * (n_e + n_m)]
     return p
 
 def fields(name):
