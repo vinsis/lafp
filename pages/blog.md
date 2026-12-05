@@ -6,6 +6,7 @@ tags: #category
 
 # Blog
 
+- [Fast Walsh-Hadamard transform through the lens of butterfly operations](/blog/hadamard_and_fwht)
 - [Nearest orthogonal matrix and Muon optimizer](/blog/nearest_orthogonal_matrix_muon)
 - [Butterfly and Monarch matrices](/blog/butterfly_and_monarch_matrices)
 - [Gram-Schmidt vs modified Gram-Schmidt](/blog/modified_gram_schmidt)
