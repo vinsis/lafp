@@ -1,6 +1,6 @@
 ---
 title: Nearest orthogonal matrix and Muon optimizer
-Description: A quick look at the nearest orthogonal matrix, its connection with orthogonal Procrustes problem and the muon optimizer
+description: A look at the nearest orthogonal matrix, its connection with orthogonal Procrustes problem and the muon optimizer
 date: 2026-11-29
 canvas: right
 tags: #muon, #ml, #orthogonal
