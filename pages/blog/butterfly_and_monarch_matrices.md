@@ -7,7 +7,7 @@ tags: #structured-matrix, #fft, #ml
 
 # FFT, Butterfly and Monarch matrices
 
-## FFT written recursive form
+## FFT in recursive form
 FFT can be written in recursive form as:
 
 $$
